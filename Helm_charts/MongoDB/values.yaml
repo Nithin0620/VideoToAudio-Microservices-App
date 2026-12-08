@@ -1,0 +1,10 @@
+image:
+  repository: mongo
+  tag: "7.0"
+
+secret:
+  root_username: nithin
+  root_password: nithin1234
+  username: nithin
+  password: nithin1234
+  users_list: nithin
