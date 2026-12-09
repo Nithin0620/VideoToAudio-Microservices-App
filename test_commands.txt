@@ -1,0 +1,9 @@
+# 1. Login and store JWT token
+TOKEN=$(curl -s -X POST http://13.211.110.207:30002/login -u nithin30302@gmail.com:123456)
+echo "TOKEN=$TOKEN"
+
+# 2. Upload video
+curl -X POST -F 'file=@./assets/video.mp4' -H "Authorization: Bearer $TOKEN" http://13.211.110.207:30002/upload
+
+# 3. Download mp3 (replace <FID> with the file ID from your email)
+curl --output video.mp3 -X GET -H "Authorization: Bearer $TOKEN" "http://13.211.110.207:30002/download?fid=<FID>"
